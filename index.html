@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片格式转换器 · Image Converter</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234f6ef7'/><text x='50' y='68' font-size='52' text-anchor='middle'>🖼</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="icon">🖼</div>
+    <div>
+      <h1 data-i18n="title">图片格式转换器</h1>
+      <p data-i18n="subtitle">支持 PNG / JPG / WEBP / GIF / ICO / BMP 互转</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="theme-btn" id="langBtn">🌐 EN</button>
+    <button class="theme-btn" id="themeBtn">☀️ 深色模式</button>
+  </div>
+</header>
+
+<main>
+  <!-- 上传区 -->
+  <div class="upload" id="uploadZone">
+    <div class="big">🖼️</div>
+    <h3 data-i18n="drop">拖拽图片到这里，或点击选择</h3>
+    <p data-i18n="dropHint">支持 PNG、JPG/JPEG、WEBP、GIF、ICO、BMP 等格式互转 · 全程本地处理，不上传</p>
+    <div class="btns">
+      <button id="fileInputBtn" data-i18n="chooseBtn" onclick="document.getElementById('fileInput').click()">📂 选择图片</button>
+      <button id="sampleBtn" data-i18n="sampleBtn" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">✨ 使用示例图</button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </div>
+
+  <!-- 工作区 -->
+  <div class="workspace" id="workspace">
+    <!-- 工具栏 -->
+    <div class="toolbar">
+      <label data-i18n="convertTo">转换为：</label>
+      <select id="fmtSelect">
+        <option value="png">PNG</option>
+        <option value="jpeg">JPG / JPEG</option>
+        <option value="webp">WEBP</option>
+        <option value="gif">GIF</option>
+        <option value="bmp">BMP</option>
+        <option value="ico">ICO</option>
+      </select>
+      <div class="sep"></div>
+      <div id="qualityWrap" style="display:none;align-items:center;gap:6px;">
+        <label data-i18n="quality">质量</label>
+        <input type="range" id="qualityInput" min="10" max="100" value="90">
+        <span id="qualityVal" style="font-size:12px;">90%</span>
+      </div>
+      <div id="sizeWrap" style="display:flex;align-items:center;gap:6px;">
+        <label data-i18n="size">尺寸</label>
+        <input type="number" id="widthInput" value="100" min="1" style="width:70px;padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+        <span style="color:var(--sub);">×</span>
+        <input type="number" id="heightInput" value="100" min="1" style="width:70px;padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);">
+        <label style="margin-left:4px;"><input type="checkbox" id="keepRatio" checked> <span data-i18n="keepRatio">锁定比例</span></label>
+      </div>
+      <div class="sep"></div>
+      <button class="btn" id="resetBtn" data-i18n="reset">↺ 重置</button>
+      <button class="btn primary" id="convertBtn" data-i18n="convert">⚙ 转换</button>
+    </div>
+
+    <!-- 预览区 -->
+    <div class="preview-wrap">
+      <div class="preview">
+        <h4><span data-i18n="original">原图</span> <span class="fn" id="srcName">—</span></h4>
+        <div class="viewport" id="srcViewport">
+          <img id="srcImg" alt="original" style="display:none;">
+          <div class="placeholder" id="srcPh" data-i18n="waiting">等待加载…</div>
+        </div>
+      </div>
+      <div class="preview">
+        <h4><span data-i18n="result">结果</span> <span class="fn" id="outName">—</span></h4>
+        <div class="viewport" id="outViewport">
+          <img id="outImg" alt="result" style="display:none;">
+          <div class="placeholder" id="outPh" data-i18n="clickConvert">点击"转换"生成</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 缩放控制 -->
+    <div class="zoom-ctrl">
+      <button id="zoomOut">−</button>
+      <span class="pct" id="zoomPct">100%</span>
+      <input type="range" id="zoomRange" min="20" max="400" value="100">
+      <button id="zoomIn">＋</button>
+      <span style="color:var(--sub);font-size:12px;margin-left:8px;" data-i18n="zoomHint">滚轮可缩放</span>
+    </div>
+
+    <!-- 信息条 -->
+    <div class="info-box">
+      <div class="item"><label data-i18n="srcInfo">原图信息</label><b id="srcInfo">—</b></div>
+      <div class="item"><label data-i18n="outInfo">转换信息</label><b id="outInfo">—</b></div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+        <button class="btn primary" id="downloadBtn" data-i18n="download" style="font-size:15px;padding:10px 24px;">⬇ 下载</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer data-i18n="footer">图片格式转换器 · 纯本地处理，图片不会上传到任何服务器</footer>
+<div class="toast" id="toast"></div>
+
+<script src="js/converter.js"></script>
+</body>
+</html>

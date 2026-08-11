@@ -1,0 +1,138 @@
+/* ===== 图片格式转换器 样式 ===== */
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --sub:#6b7280;
+  --accent:#4f6ef7; --accent2:#8a5cf6; --border:#e5e7eb;
+  --shadow:0 10px 30px rgba(0,0,0,.08); --hover:#eef1ff;
+  --code:#eef2ff; --danger:#ef4444; --ok:#10b981;
+}
+body.dark{
+  --bg:#0f1420; --card:#1a2234; --text:#e5eaf3; --sub:#94a3b8;
+  --accent:#6d8bff; --accent2:#a78bfa; --border:#2c3a54;
+  --shadow:0 10px 30px rgba(0,0,0,.4); --hover:#24304a;
+  --code:#26304a; --danger:#f87171; --ok:#34d399;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg); color:var(--text); min-height:100vh;
+  transition:background .3s,color .3s;
+}
+/* 浅色模式渐变背景 */
+body:not(.dark){
+  background:linear-gradient(160deg,#eef2ff 0%,#f8f0ff 45%,#fdf2f0 100%);
+}
+/* 深色模式渐变背景 */
+body.dark{
+  background:linear-gradient(160deg,#0f1420 0%,#141a2e 45%,#1a2030 100%);
+}
+header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 28px; background:var(--card); box-shadow:var(--shadow);
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50;
+}
+.logo{ display:flex; align-items:center; gap:12px; }
+.logo .icon{
+  width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; font-size:20px;
+  box-shadow:0 4px 14px rgba(79,110,247,.4);
+  border:1px solid rgba(255,255,255,.3);
+}
+.logo h1{ font-size:20px; font-weight:700; }
+.logo p{ font-size:12px; color:var(--sub); }
+.theme-btn{
+  border:1px solid var(--border); background:var(--card); color:var(--text);
+  padding:8px 16px; border-radius:20px; cursor:pointer; font-size:14px;
+  display:flex; align-items:center; gap:6px; transition:.2s;
+}
+.theme-btn:hover{ background:var(--hover); }
+
+main{ max-width:1100px; margin:0 auto; padding:24px; }
+
+/* 上传区 */
+.upload{
+  border:2px dashed var(--border); border-radius:16px; padding:40px; text-align:center;
+  cursor:pointer; transition:.25s; background:var(--card);
+}
+.upload:hover,.upload.drag{ border-color:var(--accent); background:var(--hover); }
+.upload .big{ font-size:50px; }
+.upload h3{ font-size:18px; margin:10px 0 6px; }
+.upload p{ color:var(--sub); font-size:14px; }
+.upload .btns{ margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.upload button{
+  border:none; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff;
+  padding:10px 22px; border-radius:24px; cursor:pointer; font-size:14px; transition:.2s;
+}
+.upload button:hover{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(79,110,247,.4); }
+
+/* 工作区 */
+.workspace{ display:none; margin-top:24px; }
+.workspace.show{ display:block; }
+.toolbar{
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;
+  background:var(--card); padding:12px 16px; border-radius:12px; box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+.toolbar label{ font-size:13px; color:var(--sub); }
+.toolbar select{
+  background:var(--card); color:var(--text); border:1px solid var(--border);
+  padding:7px 12px; border-radius:8px; font-size:14px; cursor:pointer;
+}
+.toolbar .sep{ width:1px; height:24px; background:var(--border); }
+.btn{
+  background:var(--card); border:1px solid var(--border); color:var(--text);
+  padding:8px 16px; border-radius:10px; cursor:pointer; font-size:14px; transition:.2s;
+}
+.btn:hover{ background:var(--hover); }
+.btn.primary{ background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; border:none; }
+.btn.primary:hover{ box-shadow:0 6px 18px rgba(79,110,247,.4); transform:translateY(-1px); }
+
+/* 预览区 */
+.preview-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.preview{
+  background:var(--card); border:1px solid var(--border); border-radius:14px;
+  padding:16px; box-shadow:var(--shadow);
+}
+.preview h4{ font-size:15px; margin-bottom:12px; display:flex; align-items:center; gap:8px; color:var(--sub); }
+.preview h4 .fn{ color:var(--text); font-weight:600; }
+.viewport{
+  position:relative; height:320px; overflow:hidden; background:
+    repeating-conic-gradient(#d8dde8 0% 25%, transparent 0% 50%) 0 0/20px 20px;
+  border-radius:10px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--border); cursor:grab;
+}
+body.dark .viewport{ background:repeating-conic-gradient(#20283c 0% 25%, #1a2234 0% 50%) 0 0/20px 20px; }
+.viewport img{ max-width:100%; max-height:100%; transition:transform .1s; user-select:none; }
+.viewport .placeholder{ color:var(--sub); font-size:14px; text-align:center; padding:20px; }
+.zoom-ctrl{ display:flex; align-items:center; gap:8px; margin-top:12px; justify-content:center; }
+.zoom-ctrl button{
+  width:34px;height:34px;border-radius:8px;border:1px solid var(--border);
+  background:var(--card); color:var(--text); cursor:pointer; font-size:16px; transition:.2s;
+}
+.zoom-ctrl button:hover{ background:var(--hover); }
+.zoom-ctrl .pct{ font-size:13px; color:var(--sub); min-width:48px; text-align:center; }
+.zoom-ctrl input[type=range]{ flex:1; max-width:200px; accent-color:var(--accent); }
+
+/* 信息条 */
+.info-box{
+  margin-top:16px; background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:14px 18px; display:flex; gap:24px; flex-wrap:wrap;
+  box-shadow:var(--shadow); font-size:14px;
+}
+.info-box .item{ display:flex; flex-direction:column; }
+.info-box .item label{ color:var(--sub); font-size:12px; }
+.info-box .item b{ font-size:16px; }
+
+/* 提示 */
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px);
+  background:#111; color:#fff; padding:12px 24px; border-radius:10px; opacity:0;
+  transition:.35s; z-index:1000; font-size:14px; box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+footer{ text-align:center; color:var(--sub); font-size:13px; padding:30px 20px; }
+
+@media(max-width:760px){
+  .preview-wrap{ grid-template-columns:1fr; }
+  .viewport{ height:240px; }
+}
